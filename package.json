@@ -1,0 +1,45 @@
+{
+  "name": "codeway-config-panel",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Configuration management panel and REST API serving app configuration to mobile apps",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run with-emulators -- --ui \"npm run seed && npm run dev:apps\"",
+    "dev:apps": "npm run dev:admin-api & npm run dev:config-api & npm run dev:panel & wait",
+    "dev:admin-api": "PORT=3001 node --watch --env-file-if-exists=.env apps/admin-api/src/main.ts",
+    "dev:config-api": "PORT=3002 node --watch --env-file-if-exists=.env apps/config-api/src/main.ts",
+    "dev:panel": "vite apps/panel",
+    "build:panel": "vite build apps/panel",
+    "deploy:firebase": "firebase deploy --only firestore:rules,hosting",
+    "emulators": "firebase emulators:start --only auth,firestore",
+    "with-emulators": "METADATA_SERVER_DETECTION=none firebase emulators:exec --only auth,firestore --log-verbosity QUIET",
+    "seed": "node apps/admin-api/src/scripts/seed.ts",
+    "create-admin": "node apps/admin-api/src/scripts/create-admin.ts",
+    "check": "npm run lint && npm run typecheck && npm test",
+    "lint": "eslint . && prettier --check . && jscpd .",
+    "format": "prettier --write .",
+    "typecheck": "tsc -p tsconfig.json && tsc -p packages/shared && vue-tsc -p apps/panel",
+    "test": "npm run with-emulators -- \"vitest run\"",
+    "test:watch": "npm run with-emulators -- vitest"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.2",
+    "eslint": "^10.14.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-vue": "^10.12.1",
+    "jscpd": "^5.4.3",
+    "prettier": "^3.10.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.72.2",
+    "vitest": "^5.1.0"
+  }
+}

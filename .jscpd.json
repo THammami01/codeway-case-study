@@ -1,0 +1,8 @@
+{
+  "format": ["typescript", "javascript", "vue"],
+  "ignore": ["**/node_modules/**", "**/dist/**", "**/coverage/**"],
+  "minTokens": 50,
+  "reporters": ["console"],
+  "exitCode": 1,
+  "noTips": true
+}
