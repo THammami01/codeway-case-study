@@ -1,0 +1,19 @@
+{
+  "name": "@codeway/server",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Server-side code shared by both APIs: Firebase setup and the Firestore data layer",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing.ts"
+  },
+  "dependencies": {
+    "@codeway/shared": "^0.0.0",
+    "@hono/node-server": "^2.1.7",
+    "@hono/zod-validator": "^0.9.1",
+    "firebase-admin": "^14.5.1",
+    "hono": "^4.13.18",
+    "zod": "^4.6.7"
+  }
+}
