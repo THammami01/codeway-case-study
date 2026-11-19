@@ -1,0 +1,6 @@
+# What `gcloud run deploy --source .` leaves out of the upload: the git history, and everything
+# git ignores, including .env and node_modules.
+.gcloudignore
+.git
+.gitignore
+#!include:.gitignore
