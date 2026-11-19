@@ -1,0 +1,21 @@
+{
+  "name": "@codeway/panel",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Vue admin panel for managing the configuration parameters",
+  "type": "module",
+  "dependencies": {
+    "@codeway/shared": "^0.0.0",
+    "diff": "^9.0.0",
+    "firebase": "^13.3.0",
+    "hono": "^4.13.18",
+    "vue": "^3.5.45",
+    "vue-router": "^5.5.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.11",
+    "vite": "^8.3.8",
+    "vue-tsc": "^3.3.14"
+  }
+}
