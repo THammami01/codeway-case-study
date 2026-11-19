@@ -1,0 +1,13 @@
+{
+  "name": "@codeway/config-api",
+  "version": "0.0.0",
+  "private": true,
+  "description": "REST API serving the configuration to mobile apps, answered from memory",
+  "type": "module",
+  "dependencies": {
+    "@codeway/server": "^0.0.0",
+    "@codeway/shared": "^0.0.0",
+    "firebase-admin": "^14.5.1",
+    "hono": "^4.13.18"
+  }
+}
