@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { ParameterType } from '@codeway/shared';
 import { computed, ref } from 'vue';
-import { countryName } from '../countries.ts';
-import { rowsFor, type CountryField } from '../fields.ts';
+import { countryCount, countryName } from '../countries.ts';
+import { isDefault, rowsFor, type CountryField } from '../fields.ts';
 import CountryPicker from './CountryPicker.vue';
 import ValueInput from './ValueInput.vue';
 import StrokeIcon from './StrokeIcon.vue';
@@ -39,11 +39,24 @@ function remove(country: string) {
   fields.value = fields.value.filter((field) => field.country !== country);
 }
 
-const confirmingRemoveAll = ref(false);
+const edited = computed(() => fields.value.filter((field) => !isDefault(field, startText)));
 
-function removeAll() {
-  fields.value = [];
-  confirmingRemoveAll.value = false;
+const BULK_LABELS = { reset: 'Reset all', remove: 'Remove all' } as const;
+
+const confirming = ref<'reset' | 'remove'>();
+
+const question = computed(() =>
+  confirming.value === 'reset'
+    ? `Reset ${countryCount(edited.value.length)} to the default value?`
+    : `Remove all ${countryCount(fields.value.length)} and their values?`,
+);
+
+function confirmBulk() {
+  fields.value =
+    confirming.value === 'reset'
+      ? fields.value.map((field) => ({ ...field, text: startText }))
+      : [];
+  confirming.value = undefined;
 }
 </script>
 
@@ -51,23 +64,29 @@ function removeAll() {
   <CountryPicker v-model="countries" :in-use="inUse" />
   <div class="toolbar">
     <slot />
-    <div v-if="fields.length > 0" class="remove-all">
-      <button
-        v-if="!confirmingRemoveAll"
-        class="link danger"
-        type="button"
-        @click="confirmingRemoveAll = true"
-      >
-        Remove all
-      </button>
-      <p v-else class="note" role="alert">
-        Remove all {{ fields.length }} countries and their values? Nothing is saved until you click
-        Save.
+    <div v-if="fields.length > 0" class="bulk">
+      <p v-if="confirming" class="note" role="alert">
+        {{ question }} Nothing is saved until you click Save.
         <span class="choices">
-          <button class="link danger" type="button" @click="removeAll">Remove all</button>
-          <button class="link" type="button" @click="confirmingRemoveAll = false">Keep</button>
+          <button
+            class="link"
+            :class="{ danger: confirming === 'remove' }"
+            type="button"
+            @click="confirmBulk"
+          >
+            {{ BULK_LABELS[confirming] }}
+          </button>
+          <button class="link" type="button" @click="confirming = undefined">Keep</button>
         </span>
       </p>
+      <template v-else>
+        <button v-if="edited.length > 0" class="link" type="button" @click="confirming = 'reset'">
+          {{ BULK_LABELS.reset }}
+        </button>
+        <button class="link danger" type="button" @click="confirming = 'remove'">
+          {{ BULK_LABELS.remove }}
+        </button>
+      </template>
     </div>
   </div>
   <p v-if="fields.length === 0" class="note">No country has its own value yet.</p>
@@ -77,7 +96,7 @@ function removeAll() {
         <span>
           {{ countryName(field.country) }} <span class="country-code">{{ field.country }}</span>
         </span>
-        <span v-if="field.text === startText" class="tag">Default</span>
+        <span v-if="isDefault(field, startText)" class="tag">Default</span>
         <span v-else class="tag accent">Edited</span>
       </span>
       <ValueInput
@@ -85,11 +104,12 @@ function removeAll() {
         :type="type"
         :aria-label="`Value for ${countryName(field.country)}`"
         :rows="rowsFor(field.text, 2, 8)"
+        :class="{ default: isDefault(field, startText) }"
         @update:model-value="setText(field.country, $event)"
       />
       <span class="row-buttons">
         <button
-          v-if="field.text !== startText"
+          v-if="!isDefault(field, startText)"
           class="icon-button"
           type="button"
           :aria-label="`Reset ${countryName(field.country)} to the default value`"
@@ -120,9 +140,12 @@ function removeAll() {
   margin-bottom: 12px;
 }
 
-.remove-all {
+.bulk {
+  display: flex;
   grid-row: 1;
   grid-column: 2;
+  gap: 16px;
+  justify-content: flex-end;
   padding-top: 8px;
   font-size: 14px;
   text-align: right;
@@ -158,6 +181,10 @@ ul {
   display: grid;
   gap: 4px;
   justify-items: start;
+}
+
+.default:not(:focus) {
+  color: var(--text-muted);
 }
 
 .row-buttons {

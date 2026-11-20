@@ -37,3 +37,7 @@ export function countriesInUse(
     .sort(([a, aUses], [b, bUses]) => bUses - aUses || countryName(a).localeCompare(countryName(b)))
     .map(([code]) => code);
 }
+
+export function countryCount(count: number): string {
+  return count === 1 ? '1 country' : `${count} countries`;
+}
