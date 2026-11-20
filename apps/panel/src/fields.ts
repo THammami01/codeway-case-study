@@ -13,6 +13,10 @@ export interface CountryField {
   text: string;
 }
 
+export function isDefault(field: CountryField, defaultText: string): boolean {
+  return field.text === defaultText;
+}
+
 export function toText(type: ParameterType, value: ParameterValue): string {
   return type === 'json' ? JSON.stringify(JSON.parse(String(value)), null, 2) : String(value);
 }

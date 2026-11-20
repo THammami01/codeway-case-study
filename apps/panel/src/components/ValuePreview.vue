@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Parameter } from '@codeway/shared';
 import { computed, ref, useTemplateRef, watch } from 'vue';
+import { countryCount } from '../countries.ts';
 import { firstLine, toText, TYPE_LABELS } from '../fields.ts';
 
 const { parameter } = defineProps<{ parameter: Parameter }>();
@@ -11,8 +12,7 @@ const full = computed(() => toText(parameter.type, parameter.value));
 
 const countries = computed(() => {
   const count = Object.keys(parameter.countryValues).length;
-  if (count === 0) return '';
-  return count === 1 ? '1 country' : `${count} countries`;
+  return count === 0 ? '' : countryCount(count);
 });
 
 const root = useTemplateRef<HTMLElement>('root');

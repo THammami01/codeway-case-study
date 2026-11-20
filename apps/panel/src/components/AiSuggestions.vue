@@ -2,7 +2,7 @@
 import type { ParameterType, ParameterValue } from '@codeway/shared';
 import { computed, ref } from 'vue';
 import { api, errorMessage } from '../api.ts';
-import { countryName } from '../countries.ts';
+import { countryCount, countryName } from '../countries.ts';
 import { toText } from '../fields.ts';
 
 const { parameterKey, type, defaultValue, description, countries, blockedBy } = defineProps<{
@@ -75,7 +75,7 @@ function add() {
       <template v-else-if="countries.length === 0">✨ Suggest values with AI</template>
       <template v-else>
         ✨ Suggest values for
-        {{ countries.length === 1 ? '1 country' : `${countries.length} countries` }} with AI
+        {{ countryCount(countries.length) }} with AI
       </template>
     </button>
     <p v-if="blockedBy" class="note">{{ blockedBy }}</p>

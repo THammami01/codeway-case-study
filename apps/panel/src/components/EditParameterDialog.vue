@@ -12,13 +12,14 @@ import { api, conflictIn, errorMessage, hasCode } from '../api.ts';
 import { differencesBetween } from '../differences.ts';
 import { useFreshParameter } from '../fresh-parameter.ts';
 import {
+  type CountryField,
   firstProblem,
   fromText,
+  isDefault,
   rowsFor,
   timeAgo,
   toText,
   TYPE_LABELS,
-  type CountryField,
 } from '../fields.ts';
 import AiSuggestions from './AiSuggestions.vue';
 import BaseDialog from './BaseDialog.vue';
@@ -88,10 +89,18 @@ const gone = useFreshParameter(() => base.value, {
   },
 });
 
+/** Rows still on the default follow it as you type, so they stay Default (not Edited). */
+function setDefault(next: string) {
+  countries.value = countries.value.map((field) =>
+    isDefault(field, text.value) ? { ...field, text: next } : field,
+  );
+  text.value = next;
+}
+
 const defaultValue = computed(() => fromText(parameter.type, text.value));
 
 const aiCountries = computed(() =>
-  countries.value.filter((field) => field.text === text.value).map((field) => field.country),
+  countries.value.filter((field) => isDefault(field, text.value)).map((field) => field.country),
 );
 
 const aiBlockedBy = computed(() =>
@@ -199,7 +208,12 @@ const savedAt = (iso: string) =>
     <form v-else @submit.prevent="save">
       <label>
         <span>Default value</span>
-        <ValueInput v-model="text" :type="parameter.type" :rows="rowsFor(text)" />
+        <ValueInput
+          :model-value="text"
+          :type="parameter.type"
+          :rows="rowsFor(text)"
+          @update:model-value="setDefault"
+        />
       </label>
       <label>
         <span>Description</span>
