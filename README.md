@@ -551,22 +551,22 @@ gcloud run deploy config-api --source . --update-env-vars='^@^CONFIG_API_KEYS=<o
 
 ### Sign-in
 
-![Sign-in](docs/demo/sign-in.mp4)
+https://github.com/user-attachments/assets/61bf52a5-7e03-4e57-a2a5-9d715299ca51
 
 ### Parameters list
 
-![Parameters](docs/demo/parameters.mp4)
+https://github.com/user-attachments/assets/50cb2ad2-347e-4b29-96e6-7b2fb00009b9
 
 ### Edit
 
-![Edit](docs/demo/parameters-edit.mp4)
+https://github.com/user-attachments/assets/796e09d5-e3a4-4ae9-a1ab-aac587b4a6ab
 
 With conflicts:
 
-![Edit conflicts](docs/demo/parameters-edit-conflicts.mp4)
+https://github.com/user-attachments/assets/9d495076-9f76-4d0b-8727-86ddfcb8e6a2
 
 ### Delete
 
 Including the conflicts:
 
-![Delete](docs/demo/delete.mp4)
+https://github.com/user-attachments/assets/767e364b-2259-484c-9db5-b7897d402ce1
